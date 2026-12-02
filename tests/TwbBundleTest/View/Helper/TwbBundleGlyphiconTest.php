@@ -2,7 +2,7 @@
 
 namespace TwbBundleTest\View\Helper;
 
-class TwbBundleGlyphiconTest extends \PHPUnit_Framework_TestCase {
+class TwbBundleGlyphiconTest extends \PHPUnit\Framework\TestCase {
 
     /**
      * @var \TwbBundle\View\Helper\TwbBundleGlyphicon
@@ -10,9 +10,9 @@ class TwbBundleGlyphiconTest extends \PHPUnit_Framework_TestCase {
     protected $glyphiconHelper;
 
     /**
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    public function setUp() {
+    public function setUp(): void {
         $oViewHelperPluginManager = \TwbBundleTest\Bootstrap::getServiceManager()->get('ViewHelperManager');
         $oRenderer = new \Laminas\View\Renderer\PhpRenderer();
         $this->glyphiconHelper = $oViewHelperPluginManager->get('glyphicon')->setView($oRenderer->setHelperPluginManager($oViewHelperPluginManager));
@@ -22,10 +22,8 @@ class TwbBundleGlyphiconTest extends \PHPUnit_Framework_TestCase {
         $this->assertSame($this->glyphiconHelper, $this->glyphiconHelper->__invoke());
     }
 
-    /**
-     * @expectedException \InvalidArgumentException
-     */
     public function testRenderWithWrongTypeGlyphicon() {
+        $this->expectException(\InvalidArgumentException::class);
         $this->glyphiconHelper->render(new \stdClass());
     }
 

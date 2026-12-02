@@ -5,7 +5,7 @@ namespace TwbBundleTest\Form\View\Helper;
 use Laminas\Form\Form;
 use TwbBundle\Form\View\Helper\TwbBundleFormErrors;
 
-class TwbBundleFormErrorsTest extends \PHPUnit_Framework_TestCase
+class TwbBundleFormErrorsTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -14,7 +14,7 @@ class TwbBundleFormErrorsTest extends \PHPUnit_Framework_TestCase
      */
     protected $formErrorsHelper = null;
 
-    public function setUp()
+    public function setUp(): void
     {
         $this->getFormErrorsHelper();
     }
@@ -26,7 +26,7 @@ class TwbBundleFormErrorsTest extends \PHPUnit_Framework_TestCase
      *
      * @return \TwbBundleTest\Form\View\Helper\TwbBundleFormErrorsTest
      */
-    public function setFormErrorsHelper(\TwbBundle\Form\View\Helper\TwbBundleFormErrors $oFormErrorsHelper = null)
+    public function setFormErrorsHelper(?\TwbBundle\Form\View\Helper\TwbBundleFormErrors $oFormErrorsHelper = null)
     {
         $this->formErrorsHelper = $oFormErrorsHelper;
 

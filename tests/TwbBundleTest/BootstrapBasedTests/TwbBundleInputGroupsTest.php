@@ -6,7 +6,7 @@ namespace TwbBundleTest;
  * Test input groups rendering
  * Based on http://getbootstrap.com/components/#input-groups
  */
-class TwbBundleInputGroupsTest extends \PHPUnit_Framework_TestCase {
+class TwbBundleInputGroupsTest extends \PHPUnit\Framework\TestCase {
 
     /**
      * @var string
@@ -19,9 +19,9 @@ class TwbBundleInputGroupsTest extends \PHPUnit_Framework_TestCase {
     protected $formElementHelper;
 
     /**
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    public function setUp() {
+    public function setUp(): void {
         $this->expectedPath = __DIR__ . DIRECTORY_SEPARATOR . '../../_files/expected-input-groups' . DIRECTORY_SEPARATOR;
         $oViewHelperPluginManager = \TwbBundleTest\Bootstrap::getServiceManager()->get('ViewHelperManager');
         $oRenderer = new \Laminas\View\Renderer\PhpRenderer();
@@ -162,15 +162,5 @@ class TwbBundleInputGroupsTest extends \PHPUnit_Framework_TestCase {
         $this->assertStringEqualsFile($this->expectedPath . 'input-groups-buttons-segmented.phtml', $sContent);
     }
 
-    /**
-     * @param string $sExpectedFile
-     * @param string $sActualString
-     * @param string $sMessage
-     * @param boolean $bCanonicalize
-     * @param boolean $bIgnoreCase
-     */
-    public static function assertStringEqualsFile($sExpectedFile, $sActualString, $sMessage = '', $bCanonicalize = false, $bIgnoreCase = false) {
-        return parent::assertStringEqualsFile($sExpectedFile, $sActualString, $sMessage, $bCanonicalize, $bIgnoreCase);
-    }
 
 }

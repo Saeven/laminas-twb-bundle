@@ -26,7 +26,7 @@ class TwbBundleFormElementFactory implements FactoryInterface
         return new TwbBundleFormElement($options);
     }
 
-    public function __invoke(ContainerInterface $container, $requestedName, array $options = null)
+    public function __invoke(ContainerInterface $container, $requestedName, ?array $options = null)
     {
         $options = $container->get('TwbBundle\Options\ModuleOptions');
         return new TwbBundleFormElement($options);

@@ -2,7 +2,7 @@
 
 namespace TwbBundleTest\Form\View\Helper;
 
-class TwbBundleFormRowTest extends \PHPUnit_Framework_TestCase
+class TwbBundleFormRowTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -16,9 +16,9 @@ class TwbBundleFormRowTest extends \PHPUnit_Framework_TestCase
     protected $formRowHelper;
 
     /**
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->expectedPath = __DIR__ . DIRECTORY_SEPARATOR . '../../../../_files/expected-rows' . DIRECTORY_SEPARATOR;
         $oViewHelperPluginManager = \TwbBundleTest\Bootstrap::getServiceManager()->get('ViewHelperManager');
@@ -81,11 +81,9 @@ class TwbBundleFormRowTest extends \PHPUnit_Framework_TestCase
         $this->assertStringEqualsFile($this->expectedPath . 'add-on-horizontal-layout.phtml', $oReflectionMethod->invoke($this->formRowHelper, $oElement));
     }
 
-    /**
-     * @expectedException \DomainException
-     */
     public function testRenderAddOnWithWrongLayout()
     {
+        $this->expectException(\DomainException::class);
         $oReflectionClass = new \ReflectionClass('\TwbBundle\Form\View\Helper\TwbBundleFormRow');
         $oReflectionMethod = $oReflectionClass->getMethod('renderElement');
         $oReflectionMethod->setAccessible(true);
@@ -224,15 +222,4 @@ class TwbBundleFormRowTest extends \PHPUnit_Framework_TestCase
         $this->assertStringEqualsFile($this->expectedPath . 'has-feedback-in-textfield.phtml', $this->formRowHelper->__invoke($oForm->get('username')));
     }
 
-    /**
-     * @param string $sExpectedFile
-     * @param string $sActualString
-     * @param string $sMessage
-     * @param boolean $bCanonicalize
-     * @param boolean $bIgnoreCase
-     */
-    public static function assertStringEqualsFile($sExpectedFile, $sActualString, $sMessage = '', $bCanonicalize = false, $bIgnoreCase = false)
-    {
-        return parent::assertStringEqualsFile($sExpectedFile, $sActualString, $sMessage, $bCanonicalize, $bIgnoreCase);
-    }
 }

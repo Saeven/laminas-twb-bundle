@@ -216,7 +216,7 @@ class TwbBundleFormElement extends FormElement implements TranslatorAwareInterfa
      * @return TwbBundleFormElement
      * @see TranslatorAwareInterface::setTranslator()
      */
-    public function setTranslator(TranslatorInterface $oTranslator = null, $sTextDomain = null)
+    public function setTranslator(?TranslatorInterface $oTranslator = null, $sTextDomain = null)
     {
         $this->translator = $oTranslator;
         if (null !== $sTextDomain) {

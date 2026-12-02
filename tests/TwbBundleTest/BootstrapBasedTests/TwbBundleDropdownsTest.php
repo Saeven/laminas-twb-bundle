@@ -6,7 +6,7 @@ namespace TwbBundleTest;
  * Test dropdowns rendering
  * Based on http://getbootstrap.com/components/#dropdowns
  */
-class TwbBundleDropdownsTest extends \PHPUnit_Framework_TestCase
+class TwbBundleDropdownsTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -20,9 +20,9 @@ class TwbBundleDropdownsTest extends \PHPUnit_Framework_TestCase
     protected $dropdownHelper;
 
     /**
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->expectedPath = __DIR__ . DIRECTORY_SEPARATOR . '../../_files/expected-dropdowns' . DIRECTORY_SEPARATOR;
         $oViewHelperPluginManager = \TwbBundleTest\Bootstrap::getServiceManager()->get('ViewHelperManager');
@@ -108,15 +108,4 @@ class TwbBundleDropdownsTest extends \PHPUnit_Framework_TestCase
         $this->assertStringEqualsFile($this->expectedPath . 'disabled.phtml', $this->dropdownHelper->__invoke($aDropDownOptions));
     }
 
-    /**
-     * @param string $sExpectedFile
-     * @param string $sActualString
-     * @param string $sMessage
-     * @param boolean $bCanonicalize
-     * @param boolean $bIgnoreCase
-     */
-    public static function assertStringEqualsFile($sExpectedFile, $sActualString, $sMessage = '', $bCanonicalize = false, $bIgnoreCase = false)
-    {
-        return parent::assertStringEqualsFile($sExpectedFile, $sActualString, $sMessage, $bCanonicalize, $bIgnoreCase);
-    }
 }
