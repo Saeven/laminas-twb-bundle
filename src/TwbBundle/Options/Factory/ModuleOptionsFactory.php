@@ -16,7 +16,7 @@ class ModuleOptionsFactory implements FactoryInterface
         return new ModuleOptions($options);
     }
 
-    public function __invoke(ContainerInterface $container, $requestedName, array $options = null)
+    public function __invoke(ContainerInterface $container, $requestedName, ?array $options = null)
     {
         $config = $container->get('config');
         $options = $config['twbbundle'];

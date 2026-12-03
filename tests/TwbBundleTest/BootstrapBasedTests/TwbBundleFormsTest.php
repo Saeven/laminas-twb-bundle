@@ -6,7 +6,7 @@ namespace TwbBundleTest;
  * Test forms rendering
  * Based on http://getbootstrap.com/css/#forms
  */
-class TwbBundleFormsTest extends \PHPUnit_Framework_TestCase
+class TwbBundleFormsTest extends \PHPUnit\Framework\TestCase
 {
 
     /**
@@ -20,9 +20,9 @@ class TwbBundleFormsTest extends \PHPUnit_Framework_TestCase
     protected $formHelper;
 
     /**
-     * @see \PHPUnit_Framework_TestCase::setUp()
+     * @see \PHPUnit\Framework\TestCase::setUp()
      */
-    public function setUp()
+    public function setUp(): void
     {
         $this->expectedPath = __DIR__ . DIRECTORY_SEPARATOR . '../../_files/expected-forms' . DIRECTORY_SEPARATOR;
         $oViewHelperPluginManager = \TwbBundleTest\Bootstrap::getServiceManager()->get('ViewHelperManager');
@@ -551,15 +551,4 @@ class TwbBundleFormsTest extends \PHPUnit_Framework_TestCase
         $this->assertStringEqualsFile($this->expectedPath . 'forms-button-groups.phtml', $this->formHelper->__invoke($oForm));
     }
 
-    /**
-     * @param string $sExpectedFile
-     * @param string $sActualString
-     * @param string $sMessage
-     * @param boolean $bCanonicalize
-     * @param boolean $bIgnoreCase
-     */
-    public static function assertStringEqualsFile($sExpectedFile, $sActualString, $sMessage = '', $bCanonicalize = false, $bIgnoreCase = false)
-    {
-        return parent::assertStringEqualsFile($sExpectedFile, $sActualString, $sMessage, $bCanonicalize, $bIgnoreCase);
-    }
 }

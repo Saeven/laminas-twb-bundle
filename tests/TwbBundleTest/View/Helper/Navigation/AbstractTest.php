@@ -31,6 +31,11 @@ abstract class AbstractTest extends TestCase
      */
     protected $serviceManager;
 
+    /**
+     * @var string
+     */
+    protected $routeMatchType;
+
     // @codingStandardsIgnoreStart
     /**
      * Path to files needed for test
@@ -67,7 +72,7 @@ abstract class AbstractTest extends TestCase
      * Prepares the environment before running a test
      *
      */
-    protected function setUp()
+    protected function setUp(): void
     {
         $cwd = __DIR__;
 

@@ -38,7 +38,7 @@ class TwbBundleForm extends Form
      * @return TwbBundleForm|string
      * @see Form::__invoke()
      */
-    public function __invoke(FormInterface $oForm = null, $sFormLayout = self::LAYOUT_HORIZONTAL)
+    public function __invoke(?FormInterface $oForm = null, $sFormLayout = self::LAYOUT_HORIZONTAL)
     {
         if ($oForm) {
             return $this->render($oForm, $sFormLayout);
@@ -190,7 +190,7 @@ class TwbBundleForm extends Form
      *
      * @return string
      */
-    public function openTag(FormInterface $form = null): string
+    public function openTag(?FormInterface $form = null): string
     {
         $this->setFormClass($form, $this->formLayout);
 

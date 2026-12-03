@@ -1,0 +1,33 @@
+name: PHPUnit
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  phpunit:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        php-versions: ['7.4', '8.0', '8.1', '8.2', '8.3', '8.4']
+    name: PHPUnit on PHP ${{ matrix.php-versions }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install PHP
+        uses: shivammathur/setup-php@v2
+        with:
+          php-version: ${{ matrix.php-versions }}
+          extensions: intl, mbstring
+          coverage: xdebug
+          tools: composer:v2
+
+      # composer.lock is resolved for a single PHP version, so resolve per matrix entry
+      - name: Composer Update
+        run: composer update --prefer-dist --no-interaction --no-progress --prefer-stable
+
+      - name: Execute PHPUnit
+        working-directory: tests
+        run: XDEBUG_MODE=coverage ../vendor/bin/phpunit --coverage-text
